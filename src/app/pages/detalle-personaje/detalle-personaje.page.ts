@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
@@ -16,11 +16,12 @@ export class DetallePersonajePage implements OnInit {
   personaje?: Personaje;
 
   constructor(
-    private route: ActivatedRoute,
-    private personajesService: PersonajesService
   ) {}
 
-  ngOnInit() {
+  private route: ActivatedRoute = inject(ActivatedRoute);
+  private personajesService: PersonajesService = inject(PersonajesService);
+
+  ngOnInit() { // lo iba a cambiar pero si funciona no le muevas
     const idParam = this.route.snapshot.paramMap.get('id');
     const id = idParam ? Number(idParam) : null;
 

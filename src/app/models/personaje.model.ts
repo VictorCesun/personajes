@@ -4,5 +4,5 @@ export interface Personaje {
   alias: string;
   equipo: string;
   poderPrincipal: string;
-  primeraAparicion: number; 
+  primeraAparicion: number;
 }

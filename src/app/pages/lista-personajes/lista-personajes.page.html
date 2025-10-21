@@ -6,12 +6,15 @@
 
 <ion-content class="ion-padding">
   <ion-list>
-<ion-item *ngFor="let p of personajes; let i = index" (click)="verDetalle(i)">
-  <ion-label>
-    <h2>{{ p.nombre }}</h2>
-    <p>{{ p.alias }}</p>
-  </ion-label>
-</ion-item>
-
+    <ion-item *ngFor="let p of personajesMostrar; let i = index" (click)="verDetalle(i)">
+      <ion-label>
+        <h2>{{ p.nombre }}</h2>
+        <p>{{ p.alias }}</p>
+      </ion-label>
+    </ion-item>
   </ion-list>
+
+  <ion-button expand="full" (click)="cargarMas()" *ngIf="indiceActual < personajes.length">
+    Ver más
+  </ion-button>
 </ion-content>
